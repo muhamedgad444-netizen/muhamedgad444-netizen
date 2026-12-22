@@ -1,31 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" font-family="Consolas, Menlo, monospace" font-size="13px">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600" font-family="Consolas, Menlo, monospace" font-size="13px">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/></linearGradient>
 <linearGradient id="star" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8b949e"/></linearGradient>
 <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.8"/></filter>
 </defs>
-<rect x="0.5" y="0.5" width="839" height="479" rx="12" fill="url(#bg)" stroke="#30363d"/>
+<rect x="0.5" y="0.5" width="839" height="599" rx="12" fill="url(#bg)" stroke="#30363d"/>
 <line x1="1" y1="34" x2="839" y2="34" stroke="#30363d"/>
 <circle cx="22" cy="17" r="6" fill="#ff5f56"/><circle cx="42" cy="17" r="6" fill="#ffbd2e"/><circle cx="62" cy="17" r="6" fill="#27c93f"/>
 <text x="420" y="21" text-anchor="middle" fill="#484f58">muhamedgad444-netizen@github: ~</text>
-<polygon points="20,0.8 21.7,13.0 25.4,14.3 24.2,16.9 39.2,20.8 24.4,23.6 27.2,27.2 22.1,25.0 20,39.2 17.9,25.0 12.8,27.2 15.6,23.6 0.8,20.8 15.8,16.9 14.6,14.3 18.3,13.0" transform="translate(90 72) scale(5)" fill="#58a6ff" opacity="0.5" filter="url(#glow)"/>
-<polygon points="20,0.8 21.7,13.0 25.4,14.3 24.2,16.9 39.2,20.8 24.4,23.6 27.2,27.2 22.1,25.0 20,39.2 17.9,25.0 12.8,27.2 15.6,23.6 0.8,20.8 15.8,16.9 14.6,14.3 18.3,13.0" transform="translate(90 72) scale(5)" fill="url(#star)"/>
-<text x="196" y="330" text-anchor="middle" font-size="28px" font-weight="bold" letter-spacing="12" fill="#c9d1d9">SAINTV</text>
-<rect x="150" y="348" width="80" height="2" rx="1" fill="#58a6ff"/>
-<line x1="365" y1="55" x2="365" y2="455" stroke="#30363d"/>
+<polygon points="20,0.8 21.7,13.0 25.4,14.3 24.2,16.9 39.2,20.8 24.4,23.6 27.2,27.2 22.1,25.0 20,39.2 17.9,25.0 12.8,27.2 15.6,23.6 0.8,20.8 15.8,16.9 14.6,14.3 18.3,13.0" transform="translate(90 140) scale(5)" fill="#58a6ff" opacity="0.5" filter="url(#glow)"/>
+<polygon points="20,0.8 21.7,13.0 25.4,14.3 24.2,16.9 39.2,20.8 24.4,23.6 27.2,27.2 22.1,25.0 20,39.2 17.9,25.0 12.8,27.2 15.6,23.6 0.8,20.8 15.8,16.9 14.6,14.3 18.3,13.0" transform="translate(90 140) scale(5)" fill="url(#star)"/>
+<text x="196" y="400" text-anchor="middle" font-size="28px" font-weight="bold" letter-spacing="12" fill="#c9d1d9">SAINTV</text>
+<rect x="150" y="418" width="80" height="2" rx="1" fill="#58a6ff"/>
+<line x1="365" y1="55" x2="365" y2="575" stroke="#30363d"/>
 <text x="390" y="68" xml:space="preserve"><tspan fill="#58a6ff">muhamedgad444-netizen@github </tspan><tspan fill="#484f58">───────────────────────────</tspan></text>
-<text x="390" y="110" xml:space="preserve"><tspan fill="#ffa657">OS: </tspan><tspan fill="#484f58">............................................ </tspan><tspan fill="#c9d1d9">Windows</tspan></text>
-<text x="390" y="131" xml:space="preserve"><tspan fill="#ffa657">Uptime: </tspan><tspan fill="#484f58">..................... </tspan><tspan fill="#c9d1d9">1 years, 2 months, 26 days</tspan></text>
-<text x="390" y="152" xml:space="preserve"><tspan fill="#ffa657">Host: </tspan><tspan fill="#484f58">.................................. </tspan><tspan fill="#c9d1d9">Nile University</tspan></text>
-<text x="390" y="173" xml:space="preserve"><tspan fill="#ffa657">Location: </tspan><tspan fill="#484f58">........................................ </tspan><tspan fill="#c9d1d9">Egypt</tspan></text>
-<text x="390" y="194" xml:space="preserve"><tspan fill="#ffa657">IDE: </tspan><tspan fill="#484f58">.............................. </tspan><tspan fill="#c9d1d9">VS Code, Antigravity</tspan></text>
-<text x="390" y="236" xml:space="preserve"><tspan fill="#ffa657">Languages.Programming: </tspan><tspan fill="#484f58">....... </tspan><tspan fill="#c9d1d9">Python, TypeScript, JS, C</tspan></text>
-<text x="390" y="257" xml:space="preserve"><tspan fill="#ffa657">Languages.Real: </tspan><tspan fill="#484f58">........................ </tspan><tspan fill="#c9d1d9">Arabic, English</tspan></text>
-<text x="390" y="299" xml:space="preserve"><tspan fill="#58a6ff">─ Contact </tspan><tspan fill="#484f58">──────────────────────────────────────────────</tspan></text>
-<text x="390" y="320" xml:space="preserve"><tspan fill="#ffa657">Email: </tspan><tspan fill="#484f58">......................... </tspan><tspan fill="#c9d1d9">muhamedgad444@gmail.com</tspan></text>
-<text x="390" y="341" xml:space="preserve"><tspan fill="#ffa657">GitHub: </tspan><tspan fill="#484f58">.......................... </tspan><tspan fill="#c9d1d9">muhamedgad444-netizen</tspan></text>
-<text x="390" y="383" xml:space="preserve"><tspan fill="#58a6ff">─ GitHub Stats </tspan><tspan fill="#484f58">─────────────────────────────────────────</tspan></text>
-<text x="390" y="404" xml:space="preserve"><tspan fill="#ffa657">Repos: </tspan><tspan fill="#484f58">... </tspan><tspan fill="#c9d1d9">25 {Contributed: 0}</tspan><tspan fill="#484f58"> | </tspan><tspan fill="#ffa657">Stars: </tspan><tspan fill="#484f58">.............. </tspan><tspan fill="#c9d1d9">6</tspan></text>
-<text x="390" y="425" xml:space="preserve"><tspan fill="#ffa657">Commits: </tspan><tspan fill="#484f58">.................. </tspan><tspan fill="#c9d1d9">35</tspan><tspan fill="#484f58"> | </tspan><tspan fill="#ffa657">Followers: </tspan><tspan fill="#484f58">.......... </tspan><tspan fill="#c9d1d9">1</tspan></text>
-<text x="390" y="446" xml:space="preserve"><tspan fill="#ffa657">Lines of Code: </tspan><tspan fill="#c9d1d9">320,873</tspan><tspan fill="#484f58"> ( </tspan><tspan fill="#3fb950">321,740++</tspan><tspan fill="#484f58">, </tspan><tspan fill="#f85149">867--</tspan><tspan fill="#484f58"> )</tspan></text>
+<text x="390" y="108" xml:space="preserve"><tspan fill="#ffa657">Role: </tspan><tspan fill="#484f58">..................... </tspan><tspan fill="#c9d1d9">AI Full-Stack &amp; LLM Engineer</tspan></text>
+<text x="390" y="128" xml:space="preserve"><tspan fill="#ffa657">Age: </tspan><tspan fill="#484f58">.......................................... </tspan><tspan fill="#c9d1d9">23 years</tspan></text>
+<text x="390" y="148" xml:space="preserve"><tspan fill="#ffa657">Host: </tspan><tspan fill="#484f58">.................................. </tspan><tspan fill="#c9d1d9">Nile University</tspan></text>
+<text x="390" y="168" xml:space="preserve"><tspan fill="#ffa657">Location: </tspan><tspan fill="#484f58">........................................ </tspan><tspan fill="#c9d1d9">Egypt</tspan></text>
+<text x="390" y="188" xml:space="preserve"><tspan fill="#ffa657">OS: </tspan><tspan fill="#484f58">............................................ </tspan><tspan fill="#c9d1d9">Windows</tspan></text>
+<text x="390" y="208" xml:space="preserve"><tspan fill="#ffa657">IDE: </tspan><tspan fill="#484f58">.............................. </tspan><tspan fill="#c9d1d9">VS Code, Antigravity</tspan></text>
+<text x="390" y="248" xml:space="preserve"><tspan fill="#58a6ff">─ Skills </tspan><tspan fill="#484f58">───────────────────────────────────────────────</tspan></text>
+<text x="390" y="268" xml:space="preserve"><tspan fill="#ffa657">Languages.Code: </tspan><tspan fill="#484f58">......... </tspan><tspan fill="#c9d1d9">Python, TypeScript, JS, C, SQL</tspan></text>
+<text x="390" y="288" xml:space="preserve"><tspan fill="#ffa657">AI.LLM: </tspan><tspan fill="#484f58">..... </tspan><tspan fill="#c9d1d9">Gemini API, RAG, Embeddings, Vector Search</tspan></text>
+<text x="390" y="308" xml:space="preserve"><tspan fill="#ffa657">AI.ML: </tspan><tspan fill="#484f58">.............. </tspan><tspan fill="#c9d1d9">Pandas, NumPy, Matplotlib, Jupyter</tspan></text>
+<text x="390" y="328" xml:space="preserve"><tspan fill="#ffa657">Frontend: </tspan><tspan fill="#484f58">......... </tspan><tspan fill="#c9d1d9">React, Vite, Tailwind, Framer Motion</tspan></text>
+<text x="390" y="348" xml:space="preserve"><tspan fill="#ffa657">Backend: </tspan><tspan fill="#484f58">........... </tspan><tspan fill="#c9d1d9">FastAPI, Express, Node.js, Supabase</tspan></text>
+<text x="390" y="368" xml:space="preserve"><tspan fill="#ffa657">Data: </tspan><tspan fill="#484f58">.............. </tspan><tspan fill="#c9d1d9">PySpark, Kafka, Parquet, PostgreSQL</tspan></text>
+<text x="390" y="388" xml:space="preserve"><tspan fill="#ffa657">Languages.Real: </tspan><tspan fill="#484f58">........................ </tspan><tspan fill="#c9d1d9">Arabic, English</tspan></text>
+<text x="390" y="428" xml:space="preserve"><tspan fill="#58a6ff">─ Contact </tspan><tspan fill="#484f58">──────────────────────────────────────────────</tspan></text>
+<text x="390" y="448" xml:space="preserve"><tspan fill="#ffa657">Email: </tspan><tspan fill="#484f58">......................... </tspan><tspan fill="#c9d1d9">muhamedgad444@gmail.com</tspan></text>
+<text x="390" y="468" xml:space="preserve"><tspan fill="#ffa657">GitHub: </tspan><tspan fill="#484f58">.......................... </tspan><tspan fill="#c9d1d9">muhamedgad444-netizen</tspan></text>
+<text x="390" y="508" xml:space="preserve"><tspan fill="#58a6ff">─ GitHub Stats </tspan><tspan fill="#484f58">─────────────────────────────────────────</tspan></text>
+<text x="390" y="528" xml:space="preserve"><tspan fill="#ffa657">Repos: </tspan><tspan fill="#484f58">... </tspan><tspan fill="#c9d1d9">25 {Contributed: 0}</tspan><tspan fill="#484f58"> | </tspan><tspan fill="#ffa657">Stars: </tspan><tspan fill="#484f58">.............. </tspan><tspan fill="#c9d1d9">6</tspan></text>
+<text x="390" y="548" xml:space="preserve"><tspan fill="#ffa657">Commits: </tspan><tspan fill="#484f58">.................. </tspan><tspan fill="#c9d1d9">36</tspan><tspan fill="#484f58"> | </tspan><tspan fill="#ffa657">Followers: </tspan><tspan fill="#484f58">.......... </tspan><tspan fill="#c9d1d9">1</tspan></text>
+<text x="390" y="568" xml:space="preserve"><tspan fill="#ffa657">Lines of Code: </tspan><tspan fill="#c9d1d9">320,864</tspan><tspan fill="#484f58"> ( </tspan><tspan fill="#3fb950">321,759++</tspan><tspan fill="#484f58">, </tspan><tspan fill="#f85149">895--</tspan><tspan fill="#484f58"> )</tspan></text>
 </svg>
