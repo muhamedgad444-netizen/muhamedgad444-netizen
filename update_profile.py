@@ -151,10 +151,10 @@ def loc(repo_names, user_id):
 
 
 PALETTES = {
-    "dark": {"bg": "#0a0a0a", "bg2": "#141414", "s1": "#ffffff", "s2": "#8b949e", "border": "#262626", "h": "#58a6ff",
-             "k": "#ffa657", "v": "#e5e5e5", "d": "#525252", "g": "#3fb950", "r": "#f85149"},
-    "light": {"bg": "#ffffff", "bg2": "#f6f8fa", "s1": "#0a0a0a", "s2": "#737373", "border": "#d0d7de", "h": "#0969da",
-              "k": "#953800", "v": "#171717", "d": "#a3a3a3", "g": "#1a7f37", "r": "#cf222e"},
+    "dark": {"bg": "#0d1117", "bg2": "#161b22", "s1": "#ffffff", "s2": "#8b949e", "border": "#30363d", "h": "#58a6ff",
+             "k": "#ffa657", "v": "#c9d1d9", "d": "#484f58", "g": "#3fb950", "r": "#f85149"},
+    "light": {"bg": "#ffffff", "bg2": "#f6f8fa", "s1": "#24292f", "s2": "#8c959f", "border": "#d0d7de", "h": "#0969da",
+              "k": "#953800", "v": "#24292f", "d": "#afb8c1", "g": "#1a7f37", "r": "#cf222e"},
 }
 
 
@@ -223,10 +223,10 @@ def render(mode, stats):
         '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>',
         '<style>'
         '@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}'
-        '@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'
+        '@keyframes spin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}'
         '@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}'
         '.logo{animation:float 4s ease-in-out infinite}'
-        '.spin{transform-box:fill-box;transform-origin:center;animation:spin 24s linear infinite}'
+        '.spin{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}'
         '.glow{animation:pulse 3s ease-in-out infinite}'
         '@media(prefers-reduced-motion:reduce){.logo,.spin,.glow{animation:none}}'
         '</style>',
