@@ -195,7 +195,7 @@ def info_lines(s):
         kv("Languages.Real", "Arabic, English"),
         [],
         rule("Featured"),
-        kv("Giza Plateau", "3D Map, GPS, VPR AI & Gemini RAG"),
+        kv("DevDocs-RAG", "Hybrid RAG Engine (100% Recall@5)"),
         kv("Maison Noir", "Bilingual Commerce & AI Concierge"),
         kv("Porsche Archive", "3D Automotive & Streetwear Store"),
         [],
@@ -223,7 +223,7 @@ def render(mode, stats):
         '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>',
         '<style>'
         '@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}'
-        '@keyframes spin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}'
+        '@keyframes spin{from{transform:rotateX(0deg)}to{transform:rotateX(360deg)}}'
         '@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}'
         '.logo{animation:float 4s ease-in-out infinite}'
         '.spin{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}'
