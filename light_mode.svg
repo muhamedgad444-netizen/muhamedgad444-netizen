@@ -1,25 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="470" viewBox="0 0 840 470" font-family="Consolas, Menlo, monospace" font-size="13px">
 <rect x="0.5" y="0.5" width="839" height="469" rx="10" fill="#ffffff" stroke="#d0d7de"/>
-<text x="38" y="85" fill="#57606a" xml:space="preserve">        .----------------------.</text>
-<text x="38" y="101" fill="#57606a" xml:space="preserve">        |######################|</text>
-<text x="38" y="117" fill="#57606a" xml:space="preserve">        |######################|</text>
-<text x="38" y="133" fill="#57606a" xml:space="preserve">        |######################|</text>
-<text x="38" y="149" fill="#57606a" xml:space="preserve">.-------+######.--------.######+-------.</text>
-<text x="38" y="165" fill="#57606a" xml:space="preserve">|##############|        |##############|</text>
-<text x="38" y="181" fill="#57606a" xml:space="preserve">|##############|        |##############|</text>
-<text x="38" y="197" fill="#57606a" xml:space="preserve">|##############|        |##############|</text>
-<text x="38" y="213" fill="#57606a" xml:space="preserve">|##############|        |##############|</text>
-<text x="38" y="229" fill="#57606a" xml:space="preserve">&#x27;-------+######&#x27;--------&#x27;######+-------&#x27;</text>
-<text x="38" y="245" fill="#57606a" xml:space="preserve">        |######################|</text>
-<text x="38" y="261" fill="#57606a" xml:space="preserve">        |######################|</text>
-<text x="38" y="277" fill="#57606a" xml:space="preserve">        |######################|</text>
-<text x="38" y="293" fill="#57606a" xml:space="preserve">        |######################|</text>
-<text x="38" y="309" fill="#57606a" xml:space="preserve">.-------+------+########+------+-------.</text>
-<text x="38" y="325" fill="#57606a" xml:space="preserve">|#######|      |########|      |#######|</text>
-<text x="38" y="341" fill="#57606a" xml:space="preserve">|#######|      |########|      |#######|</text>
-<text x="38" y="357" fill="#57606a" xml:space="preserve">|#######|      |########|      |#######|</text>
-<text x="38" y="373" fill="#57606a" xml:space="preserve">|#######|      |########|      |#######|</text>
-<text x="38" y="389" fill="#57606a" xml:space="preserve">&#x27;-------&#x27;      &#x27;--------&#x27;      &#x27;-------&#x27;</text>
+<text x="25" y="48" fill="#57606a" xml:space="preserve">                   ..:::</text>
+<text x="25" y="63" fill="#57606a" xml:space="preserve">               .-===++===--</text>
+<text x="25" y="78" fill="#57606a" xml:space="preserve">              -++****+*++=+=-</text>
+<text x="25" y="93" fill="#57606a" xml:space="preserve">            :=++*++++=++****+=</text>
+<text x="25" y="108" fill="#57606a" xml:space="preserve">            +**+====-----=+**+-</text>
+<text x="25" y="123" fill="#57606a" xml:space="preserve">           :*#====----::----*#+</text>
+<text x="25" y="138" fill="#57606a" xml:space="preserve">           .*#==++++==++++=-+#+</text>
+<text x="25" y="153" fill="#57606a" xml:space="preserve">            -*=**##+--+***+==*-</text>
+<text x="25" y="168" fill="#57606a" xml:space="preserve">             =---==:..:-=-::-+</text>
+<text x="25" y="183" fill="#57606a" xml:space="preserve">            .=--=+========-:-=</text>
+<text x="25" y="198" fill="#57606a" xml:space="preserve">             -=+*+**++++=+=--.</text>
+<text x="25" y="213" fill="#57606a" xml:space="preserve">             .:====------=--</text>
+<text x="25" y="228" fill="#57606a" xml:space="preserve">               -+===+==--=-.</text>
+<text x="25" y="243" fill="#57606a" xml:space="preserve">               .+*++****+=:.</text>
+<text x="25" y="258" fill="#57606a" xml:space="preserve">               -=++****+=-::</text>
+<text x="25" y="273" fill="#57606a" xml:space="preserve">              ++===+++==--::*-</text>
+<text x="25" y="288" fill="#57606a" xml:space="preserve">          .-+++=========----*+++=:</text>
+<text x="25" y="303" fill="#57606a" xml:space="preserve">       :==+++*=--======--::=**+++===-:</text>
+<text x="25" y="318" fill="#57606a" xml:space="preserve">   .:-====+++**=.::----:.:*******+====--:</text>
+<text x="25" y="333" fill="#57606a" xml:space="preserve"> :=====++++*+***+........*****++++======--</text>
+<text x="25" y="348" fill="#57606a" xml:space="preserve">:===+++++++******+......+##***+++++=======</text>
+<text x="25" y="363" fill="#57606a" xml:space="preserve">=+++++++++++***#***....+###***+++++==++===</text>
+<text x="25" y="378" fill="#57606a" xml:space="preserve">+*+****+++++****###*:.=#*#****+++++==++==+</text>
+<text x="25" y="393" fill="#57606a" xml:space="preserve">*******+++++*****####=####****++++++++++++</text>
+<text x="25" y="408" fill="#57606a" xml:space="preserve">******#**********##########***+++++++++++*</text>
+<text x="25" y="423" fill="#57606a" xml:space="preserve">*##***##**********#########***++++++++++**</text>
 <text x="390" y="45" xml:space="preserve"><tspan fill="#0969da">muhamedgad444-netizen@github </tspan><tspan fill="#afb8c1">───────────────────────────</tspan></text>
 <text x="390" y="87" xml:space="preserve"><tspan fill="#953800">OS: </tspan><tspan fill="#afb8c1">............................................ </tspan><tspan fill="#24292f">Windows</tspan></text>
 <text x="390" y="108" xml:space="preserve"><tspan fill="#953800">Uptime: </tspan><tspan fill="#afb8c1">..................... </tspan><tspan fill="#24292f">1 years, 2 months, 26 days</tspan></text>
