@@ -2,15 +2,14 @@
 
 Runs daily via GitHub Actions. Stdlib only, no dependencies.
 """
-import calendar
 import html
 import json
 import os
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 
 USER = "muhamedgad444-netizen"
-SINCE = date(2025, 9, 26)  # GitHub join date; swap with birthday date(YYYY, M, D) for age
+AGE = 23  # shortcut: static, bump yearly (or compute from a birthday if you add one)
 JOINED_YEAR = 2025
 W = 56  # info column width in characters
 
@@ -37,17 +36,6 @@ def graphql(query, variables=None, token=None):
     if resp.get("errors"):
         raise RuntimeError(resp["errors"])
     return resp["data"]
-
-
-def age(b, t):
-    years = t.year - b.year - ((t.month, t.day) < (b.month, b.day))
-    months = (t.month - b.month - (t.day < b.day)) % 12
-    if t.day >= b.day:
-        days = t.day - b.day
-    else:
-        pm_year, pm = (t.year, t.month - 1) if t.month > 1 else (t.year - 1, 12)
-        days = calendar.monthrange(pm_year, pm)[1] - b.day + t.day
-    return years, months, days
 
 
 def fetch_stats():
@@ -144,18 +132,24 @@ def rule(title=""):
 
 
 def info_lines(s):
-    y, m, d = age(SINCE, date.today())
     n = lambda x: f"{x:,}"
     return [
         [(f"{USER.lower()}@github ", "h"), ("─" * (W - len(USER) - 8), "d")],
         [],
-        kv("OS", "Windows"),
-        kv("Uptime", f"{y} years, {m} months, {d} days"),
+        kv("Role", "AI Full-Stack & LLM Engineer"),
+        kv("Age", f"{AGE} years"),
         kv("Host", "Nile University"),
         kv("Location", "Egypt"),
+        kv("OS", "Windows"),
         kv("IDE", "VS Code, Antigravity"),
         [],
-        kv("Languages.Programming", "Python, TypeScript, JS, C"),
+        rule("Skills"),
+        kv("Languages.Code", "Python, TypeScript, JS, C, SQL"),
+        kv("AI.LLM", "Gemini API, RAG, Embeddings, Vector Search"),
+        kv("AI.ML", "Pandas, NumPy, Matplotlib, Jupyter"),
+        kv("Frontend", "React, Vite, Tailwind, Framer Motion"),
+        kv("Backend", "FastAPI, Express, Node.js, Supabase"),
+        kv("Data", "PySpark, Kafka, Parquet, PostgreSQL"),
         kv("Languages.Real", "Arabic, English"),
         [],
         rule("Contact"),
@@ -172,16 +166,16 @@ def info_lines(s):
 
 def render(mode, stats):
     p = PALETTES[mode]
-    star = f'points="{STAR}" transform="translate(90 72) scale(5)"'
+    star = f'points="{STAR}" transform="translate(90 140) scale(5)"'
     out = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" '
+        '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600" '
         'font-family="Consolas, Menlo, monospace" font-size="13px">',
         '<defs>',
         f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{p["bg"]}"/><stop offset="1" stop-color="{p["bg2"]}"/></linearGradient>',
         f'<linearGradient id="star" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{p["s1"]}"/><stop offset="1" stop-color="{p["s2"]}"/></linearGradient>',
         '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.8"/></filter>',
         '</defs>',
-        f'<rect x="0.5" y="0.5" width="839" height="479" rx="12" fill="url(#bg)" stroke="{p["border"]}"/>',
+        f'<rect x="0.5" y="0.5" width="839" height="599" rx="12" fill="url(#bg)" stroke="{p["border"]}"/>',
         # terminal window chrome
         f'<line x1="1" y1="34" x2="839" y2="34" stroke="{p["border"]}"/>',
         '<circle cx="22" cy="17" r="6" fill="#ff5f56"/><circle cx="42" cy="17" r="6" fill="#ffbd2e"/>'
@@ -190,23 +184,20 @@ def render(mode, stats):
         # SAINTV logo: blurred accent glow under a gradient star, then wordmark
         f'<polygon {star} fill="{p["h"]}" opacity="0.5" filter="url(#glow)"/>',
         f'<polygon {star} fill="url(#star)"/>',
-        f'<text x="196" y="330" text-anchor="middle" font-size="28px" font-weight="bold" letter-spacing="12" fill="{p["v"]}">SAINTV</text>',
-        f'<rect x="150" y="348" width="80" height="2" rx="1" fill="{p["h"]}"/>',
-        f'<line x1="365" y1="55" x2="365" y2="455" stroke="{p["border"]}"/>',
+        f'<text x="196" y="400" text-anchor="middle" font-size="28px" font-weight="bold" letter-spacing="12" fill="{p["v"]}">SAINTV</text>',
+        f'<rect x="150" y="418" width="80" height="2" rx="1" fill="{p["h"]}"/>',
+        f'<line x1="365" y1="55" x2="365" y2="575" stroke="{p["border"]}"/>',
     ]
     for i, segs in enumerate(info_lines(stats)):
         if not segs:
             continue
         spans = "".join(f'<tspan fill="{p[c]}">{html.escape(t)}</tspan>' for t, c in segs)
-        out.append(f'<text x="390" y="{68 + i * 21}" xml:space="preserve">{spans}</text>')
+        out.append(f'<text x="390" y="{68 + i * 20}" xml:space="preserve">{spans}</text>')
     out.append("</svg>")
     return "\n".join(out)
 
 
 def selfcheck():
-    assert age(date(1989, 1, 15), date(2026, 7, 10)) == (37, 5, 25)
-    assert age(date(2000, 3, 31), date(2026, 4, 1)) == (26, 0, 1)
-    assert age(date(2000, 1, 1), date(2026, 1, 1)) == (26, 0, 0)
     assert len(STAR.split()) == 16
     sample = {"repos": 24, "contributed": 0, "stars": 6, "commits": 30,
               "followers": 1, "loc": 320526, "loc_add": 321218, "loc_del": 692}
