@@ -104,15 +104,25 @@ query($owner: String!, $name: String!, $id: ID!, $cursor: String) {
     defaultBranchRef { target { ... on Commit {
       history(first: 100, author: {id: $id}, after: $cursor) {
         pageInfo { hasNextPage endCursor }
-        nodes { additions deletions }
+        nodes { oid additions deletions }
       }
     } } }
   }
 }"""
 
 
+IGNORE_EXT = (".lock", ".csv", ".parquet", ".min.js", ".min.css", ".map", ".svg", ".png", ".jpg", ".webp")
+IGNORE_NAMES = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock", "uv.lock", "Cargo.lock"}
+IGNORE_DIRS = ("node_modules/", "dist/", "build/", ".next/", "__pycache__/")
+
+
+def _keep_file(path):
+    base = path.rsplit("/", 1)[-1]
+    return base not in IGNORE_NAMES and not path.endswith(IGNORE_EXT) and not any(d in path for d in IGNORE_DIRS)
+
+
 def loc(repo_names, user_id):
-    # shortcut: walks first 100 own repos on default branch; paginate repositories() if >100 repos
+    # shortcut: walks first 100 own repos on default branch; inspects >500-line commits to strip lockfiles/data
     add = rem = 0
     for name in repo_names:
         cursor = None
@@ -122,8 +132,16 @@ def loc(repo_names, user_id):
                 if ref is None:
                     break
                 h = ref["target"]["history"]
-                add += sum(n["additions"] for n in h["nodes"])
-                rem += sum(n["deletions"] for n in h["nodes"])
+                for n in h["nodes"]:
+                    if n["additions"] + n["deletions"] <= 500:
+                        add += n["additions"]
+                        rem += n["deletions"]
+                    else:
+                        _, c = gh(f"https://api.github.com/repos/{USER}/{name}/commits/{n['oid']}", token=PRIV_TOKEN)
+                        for f in c.get("files", []):
+                            if _keep_file(f["filename"]):
+                                add += f["additions"]
+                                rem += f["deletions"]
                 if not h["pageInfo"]["hasNextPage"]:
                     break
                 cursor = h["pageInfo"]["endCursor"]
@@ -133,10 +151,10 @@ def loc(repo_names, user_id):
 
 
 PALETTES = {
-    "dark": {"bg": "#0d1117", "bg2": "#161b22", "s1": "#ffffff", "s2": "#8b949e", "border": "#30363d", "h": "#58a6ff",
-             "k": "#ffa657", "v": "#c9d1d9", "d": "#484f58", "g": "#3fb950", "r": "#f85149"},
-    "light": {"bg": "#ffffff", "bg2": "#f6f8fa", "s1": "#24292f", "s2": "#8c959f", "border": "#d0d7de", "h": "#0969da",
-              "k": "#953800", "v": "#24292f", "d": "#afb8c1", "g": "#1a7f37", "r": "#cf222e"},
+    "dark": {"bg": "#0a0a0a", "bg2": "#141414", "s1": "#ffffff", "s2": "#8b949e", "border": "#262626", "h": "#58a6ff",
+             "k": "#ffa657", "v": "#e5e5e5", "d": "#525252", "g": "#3fb950", "r": "#f85149"},
+    "light": {"bg": "#ffffff", "bg2": "#f6f8fa", "s1": "#0a0a0a", "s2": "#737373", "border": "#d0d7de", "h": "#0969da",
+              "k": "#953800", "v": "#171717", "d": "#a3a3a3", "g": "#1a7f37", "r": "#cf222e"},
 }
 
 
@@ -161,20 +179,25 @@ def info_lines(s):
         [(f"{USER.lower()}@github ", "h"), ("─" * (W - len(USER) - 8), "d")],
         [],
         kv("Role", "AI Full-Stack & LLM Engineer"),
+        kv("Education", "Big Data @ Nile Univ. ('27)"),
         kv("Age", f"{AGE} years"),
-        kv("Host", "Nile University"),
         kv("Location", "Egypt"),
-        kv("OS", "Windows"),
+        kv("Studio", "SAINTV (Web & 3D Commerce)"),
         kv("IDE", "VS Code, Antigravity"),
         [],
         rule("Skills"),
         kv("Languages.Code", "Python, TypeScript, JS, C, SQL"),
         kv("AI.LLM", "Gemini API, RAG, Embeddings, Vector Search"),
         kv("AI.ML", "Pandas, NumPy, Matplotlib, Jupyter"),
-        kv("Frontend", "React, Vite, Tailwind, Framer Motion"),
+        kv("Frontend", "React 19, Vite, Tailwind, Three.js / R3F"),
         kv("Backend", "FastAPI, Express, Node.js, Supabase"),
         kv("Data", "PySpark, Kafka, Parquet, PostgreSQL"),
         kv("Languages.Real", "Arabic, English"),
+        [],
+        rule("Featured"),
+        kv("Giza Plateau", "3D Map, GPS, VPR AI & Gemini RAG"),
+        kv("Maison Noir", "Bilingual Commerce & AI Concierge"),
+        kv("Porsche Archive", "3D Automotive & Streetwear Store"),
         [],
         rule("Contact"),
         kv("Email", "muhamedgad444@gmail.com"),
@@ -190,40 +213,42 @@ def info_lines(s):
 
 def render(mode, stats):
     p = PALETTES[mode]
-    art = "".join(f'<text x="61" y="{202 + i * 10}" xml:space="preserve">{html.escape(l)}</text>' for i, l in enumerate(ART))
+    art = "".join(f'<text x="61" y="{225 + i * 10}" xml:space="preserve">{html.escape(l)}</text>' for i, l in enumerate(ART))
     out = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600" '
+        '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="660" viewBox="0 0 840 660" '
         'font-family="Consolas, Menlo, monospace" font-size="13px">',
         '<defs>',
         f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{p["bg"]}"/><stop offset="1" stop-color="{p["bg2"]}"/></linearGradient>',
-        f'<linearGradient id="star" gradientUnits="userSpaceOnUse" x1="0" y1="190" x2="0" y2="450"><stop offset="0" stop-color="{p["s1"]}"/><stop offset="1" stop-color="{p["s2"]}"/></linearGradient>',
+        f'<linearGradient id="star" gradientUnits="userSpaceOnUse" x1="0" y1="215" x2="0" y2="465"><stop offset="0" stop-color="{p["s1"]}"/><stop offset="1" stop-color="{p["s2"]}"/></linearGradient>',
         '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>',
         '<style>'
-        '@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}'
+        '@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}'
+        '@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'
         '@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}'
         '.logo{animation:float 4s ease-in-out infinite}'
+        '.spin{transform-box:fill-box;transform-origin:center;animation:spin 24s linear infinite}'
         '.glow{animation:pulse 3s ease-in-out infinite}'
-        '@media(prefers-reduced-motion:reduce){.logo,.glow{animation:none}}'
+        '@media(prefers-reduced-motion:reduce){.logo,.spin,.glow{animation:none}}'
         '</style>',
         '</defs>',
-        f'<rect x="0.5" y="0.5" width="839" height="599" rx="12" fill="url(#bg)" stroke="{p["border"]}"/>',
+        f'<rect x="0.5" y="0.5" width="839" height="659" rx="12" fill="url(#bg)" stroke="{p["border"]}"/>',
         # terminal window chrome
         f'<line x1="1" y1="34" x2="839" y2="34" stroke="{p["border"]}"/>',
         '<circle cx="22" cy="17" r="6" fill="#ff5f56"/><circle cx="42" cy="17" r="6" fill="#ffbd2e"/>'
         '<circle cx="62" cy="17" r="6" fill="#27c93f"/>',
         f'<text x="420" y="21" text-anchor="middle" fill="{p["d"]}">{USER.lower()}@github: ~</text>',
-        # animated ASCII star logo: blurred pulsing glow under gradient star
-        '<g class="logo">',
+        # animated ASCII star logo: floats + rotates around center with pulsing glow
+        '<g class="logo"><g class="spin">',
         f'<g class="glow" font-size="10px" font-weight="bold" xml:space="preserve" fill="{p["h"]}" filter="url(#glow)">{art}</g>',
         f'<g font-size="10px" font-weight="bold" xml:space="preserve" fill="url(#star)">{art}</g>',
-        '</g>',
-        f'<line x1="365" y1="55" x2="365" y2="575" stroke="{p["border"]}"/>',
+        '</g></g>',
+        f'<line x1="365" y1="55" x2="365" y2="635" stroke="{p["border"]}"/>',
     ]
     for i, segs in enumerate(info_lines(stats)):
         if not segs:
             continue
         spans = "".join(f'<tspan fill="{p[c]}">{html.escape(t)}</tspan>' for t, c in segs)
-        out.append(f'<text x="390" y="{68 + i * 20}" xml:space="preserve">{spans}</text>')
+        out.append(f'<text x="390" y="{58 + i * 19}" xml:space="preserve">{spans}</text>')
     out.append("</svg>")
     return "\n".join(out)
 
