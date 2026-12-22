@@ -3,7 +3,7 @@
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/></linearGradient>
 <linearGradient id="star" gradientUnits="userSpaceOnUse" x1="0" y1="215" x2="0" y2="465"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8b949e"/></linearGradient>
 <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
-<style>@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}.logo{animation:float 4s ease-in-out infinite}.spin{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}.glow{animation:pulse 3s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.logo,.spin,.glow{animation:none}}</style>
+<style>@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spin{from{transform:rotateX(0deg)}to{transform:rotateX(360deg)}}@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}.logo{animation:float 4s ease-in-out infinite}.spin{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}.glow{animation:pulse 3s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.logo,.spin,.glow{animation:none}}</style>
 </defs>
 <rect x="0.5" y="0.5" width="839" height="659" rx="12" fill="url(#bg)" stroke="#30363d"/>
 <line x1="1" y1="34" x2="839" y2="34" stroke="#30363d"/>
@@ -30,7 +30,7 @@
 <text x="390" y="343" xml:space="preserve"><tspan fill="#ffa657">Data: </tspan><tspan fill="#484f58">.............. </tspan><tspan fill="#c9d1d9">PySpark, Kafka, Parquet, PostgreSQL</tspan></text>
 <text x="390" y="362" xml:space="preserve"><tspan fill="#ffa657">Languages.Real: </tspan><tspan fill="#484f58">........................ </tspan><tspan fill="#c9d1d9">Arabic, English</tspan></text>
 <text x="390" y="400" xml:space="preserve"><tspan fill="#58a6ff">─ Featured </tspan><tspan fill="#484f58">─────────────────────────────────────────────</tspan></text>
-<text x="390" y="419" xml:space="preserve"><tspan fill="#ffa657">Giza Plateau: </tspan><tspan fill="#484f58">......... </tspan><tspan fill="#c9d1d9">3D Map, GPS, VPR AI &amp; Gemini RAG</tspan></text>
+<text x="390" y="419" xml:space="preserve"><tspan fill="#ffa657">DevDocs-RAG: </tspan><tspan fill="#484f58">......... </tspan><tspan fill="#c9d1d9">Hybrid RAG Engine (100% Recall@5)</tspan></text>
 <text x="390" y="438" xml:space="preserve"><tspan fill="#ffa657">Maison Noir: </tspan><tspan fill="#484f58">......... </tspan><tspan fill="#c9d1d9">Bilingual Commerce &amp; AI Concierge</tspan></text>
 <text x="390" y="457" xml:space="preserve"><tspan fill="#ffa657">Porsche Archive: </tspan><tspan fill="#484f58">...... </tspan><tspan fill="#c9d1d9">3D Automotive &amp; Streetwear Store</tspan></text>
 <text x="390" y="495" xml:space="preserve"><tspan fill="#58a6ff">─ Contact </tspan><tspan fill="#484f58">──────────────────────────────────────────────</tspan></text>
@@ -38,6 +38,6 @@
 <text x="390" y="533" xml:space="preserve"><tspan fill="#ffa657">GitHub: </tspan><tspan fill="#484f58">.......................... </tspan><tspan fill="#c9d1d9">muhamedgad444-netizen</tspan></text>
 <text x="390" y="571" xml:space="preserve"><tspan fill="#58a6ff">─ GitHub Stats </tspan><tspan fill="#484f58">─────────────────────────────────────────</tspan></text>
 <text x="390" y="590" xml:space="preserve"><tspan fill="#ffa657">Repos: </tspan><tspan fill="#484f58">... </tspan><tspan fill="#c9d1d9">25 {Contributed: 0}</tspan><tspan fill="#484f58"> | </tspan><tspan fill="#ffa657">Stars: </tspan><tspan fill="#484f58">.............. </tspan><tspan fill="#c9d1d9">6</tspan></text>
-<text x="390" y="609" xml:space="preserve"><tspan fill="#ffa657">Commits: </tspan><tspan fill="#484f58">.................. </tspan><tspan fill="#c9d1d9">41</tspan><tspan fill="#484f58"> | </tspan><tspan fill="#ffa657">Followers: </tspan><tspan fill="#484f58">.......... </tspan><tspan fill="#c9d1d9">1</tspan></text>
-<text x="390" y="628" xml:space="preserve"><tspan fill="#ffa657">Lines of Code: </tspan><tspan fill="#c9d1d9">307,740</tspan><tspan fill="#484f58"> ( </tspan><tspan fill="#3fb950">308,679++</tspan><tspan fill="#484f58">, </tspan><tspan fill="#f85149">939--</tspan><tspan fill="#484f58"> )</tspan></text>
+<text x="390" y="609" xml:space="preserve"><tspan fill="#ffa657">Commits: </tspan><tspan fill="#484f58">.................. </tspan><tspan fill="#c9d1d9">42</tspan><tspan fill="#484f58"> | </tspan><tspan fill="#ffa657">Followers: </tspan><tspan fill="#484f58">.......... </tspan><tspan fill="#c9d1d9">1</tspan></text>
+<text x="390" y="628" xml:space="preserve"><tspan fill="#ffa657">Lines of Code: </tspan><tspan fill="#c9d1d9">307,740</tspan><tspan fill="#484f58"> ( </tspan><tspan fill="#3fb950">308,681++</tspan><tspan fill="#484f58">, </tspan><tspan fill="#f85149">941--</tspan><tspan fill="#484f58"> )</tspan></text>
 </svg>
