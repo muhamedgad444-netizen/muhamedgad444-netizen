@@ -13,9 +13,33 @@ AGE = 23  # shortcut: static, bump yearly (or compute from a birthday if you add
 JOINED_YEAR = 2025
 W = 56  # info column width in characters
 
-# SAINTV compass star, copied from SAINTV-SOUTH BrandLogo.jsx (40x40 viewBox)
-STAR = ("20,0.8 21.7,13.0 25.4,14.3 24.2,16.9 39.2,20.8 24.4,23.6 27.2,27.2 22.1,25.0 "
-        "20,39.2 17.9,25.0 12.8,27.2 15.6,23.6 0.8,20.8 15.8,16.9 14.6,14.3 18.3,13.0")
+# SAINTV compass star (from SAINTV-SOUTH BrandLogo.jsx) as faceted ASCII, rendered at 10px/10px lines
+ART = r"""
+                       =
+                       *
+                      :#-
+                      -#+
+                      =#%
+                      +#@.
+                     :+#@-
+                 .:-=++#@%*+-:
+                 :+++++#@@@@@-
+                :-**+++#@@@%+::
+         :-=+*#@@@@@%*+#@@*+++++==--::
+  :-=+*#@@@@@@@@@@@@@@###++++++++++++++==--::
+  .::---==++++++++++++###@@@@@@@@@@@%%#*+=--:
+            :::--=++*%@#++%@%**==-:.
+                 -*%#%@#++=*%*
+               .-=-. *@#+=  :=+:
+                     -@#+-
+                     .@#+:
+                      %#+
+                      +#=
+                      -#:
+                       #
+                       +
+                       :
+""".strip("\n").split("\n")
 
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("ACCESS_TOKEN") or ""
 PRIV_TOKEN = os.environ.get("ACCESS_TOKEN") or TOKEN
@@ -166,14 +190,14 @@ def info_lines(s):
 
 def render(mode, stats):
     p = PALETTES[mode]
-    star = f'points="{STAR}" transform="translate(90 140) scale(5)"'
+    art = "".join(f'<text x="61" y="{130 + i * 10}">{html.escape(l)}</text>' for i, l in enumerate(ART))
     out = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600" '
         'font-family="Consolas, Menlo, monospace" font-size="13px">',
         '<defs>',
         f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{p["bg"]}"/><stop offset="1" stop-color="{p["bg2"]}"/></linearGradient>',
-        f'<linearGradient id="star" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{p["s1"]}"/><stop offset="1" stop-color="{p["s2"]}"/></linearGradient>',
-        '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.8"/></filter>',
+        f'<linearGradient id="star" gradientUnits="userSpaceOnUse" x1="0" y1="115" x2="0" y2="375"><stop offset="0" stop-color="{p["s1"]}"/><stop offset="1" stop-color="{p["s2"]}"/></linearGradient>',
+        '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>',
         '</defs>',
         f'<rect x="0.5" y="0.5" width="839" height="599" rx="12" fill="url(#bg)" stroke="{p["border"]}"/>',
         # terminal window chrome
@@ -182,8 +206,8 @@ def render(mode, stats):
         '<circle cx="62" cy="17" r="6" fill="#27c93f"/>',
         f'<text x="420" y="21" text-anchor="middle" fill="{p["d"]}">{USER.lower()}@github: ~</text>',
         # SAINTV logo: blurred accent glow under a gradient star, then wordmark
-        f'<polygon {star} fill="{p["h"]}" opacity="0.5" filter="url(#glow)"/>',
-        f'<polygon {star} fill="url(#star)"/>',
+        f'<g font-size="10px" font-weight="bold" xml:space="preserve" fill="{p["h"]}" opacity="0.6" filter="url(#glow)">{art}</g>',
+        f'<g font-size="10px" font-weight="bold" xml:space="preserve" fill="url(#star)">{art}</g>',
         f'<text x="196" y="400" text-anchor="middle" font-size="28px" font-weight="bold" letter-spacing="12" fill="{p["v"]}">SAINTV</text>',
         f'<rect x="150" y="418" width="80" height="2" rx="1" fill="{p["h"]}"/>',
         f'<line x1="365" y1="55" x2="365" y2="575" stroke="{p["border"]}"/>',
@@ -198,7 +222,7 @@ def render(mode, stats):
 
 
 def selfcheck():
-    assert len(STAR.split()) == 16
+    assert len(ART) == 24 and max(map(len, ART)) <= 47
     sample = {"repos": 24, "contributed": 0, "stars": 6, "commits": 30,
               "followers": 1, "loc": 320526, "loc_add": 321218, "loc_del": 692}
     for segs in info_lines(sample)[:-1]:
