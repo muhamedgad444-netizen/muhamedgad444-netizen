@@ -14,31 +14,9 @@ SINCE = date(2025, 9, 26)  # GitHub join date; swap with birthday date(YYYY, M, 
 JOINED_YEAR = 2025
 W = 56  # info column width in characters
 
-ART = r"""
-                    :
-                    +
-                   .@.
-                   -@-
-                   +@+
-                   %@%
-                  :@@@:
-               =#%@@@@@%#=
-               :%@@@@@@@%:
-         :-=+*%@@@@@@@@@@@%*+=-:
-  :-+*#%@@@@@@@@@@@@@@@@@@@@@@@@@%#*+-:
-   :-=++*#%@@@@@@@@@@@@@@@@@@@%#*++=-:
-            ::-+@@@@@@@@@+-::
-              =#*=*@@@*=*#=
-             ::   -@@@-   ::
-                   %@%
-                   *@*
-                   =@=
-                   :@:
-                    *
-                    :
-
-               S A I N T V
-"""
+# SAINTV compass star, copied from SAINTV-SOUTH BrandLogo.jsx (40x40 viewBox)
+STAR = ("20,0.8 21.7,13.0 25.4,14.3 24.2,16.9 39.2,20.8 24.4,23.6 27.2,27.2 22.1,25.0 "
+        "20,39.2 17.9,25.0 12.8,27.2 15.6,23.6 0.8,20.8 15.8,16.9 14.6,14.3 18.3,13.0")
 
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("ACCESS_TOKEN") or ""
 PRIV_TOKEN = os.environ.get("ACCESS_TOKEN") or TOKEN
@@ -143,9 +121,9 @@ def loc(repo_names, user_id):
 
 
 PALETTES = {
-    "dark": {"bg": "#0d1117", "border": "#30363d", "art": "#8b949e", "h": "#58a6ff",
+    "dark": {"bg": "#0d1117", "bg2": "#161b22", "s1": "#ffffff", "s2": "#8b949e", "border": "#30363d", "h": "#58a6ff",
              "k": "#ffa657", "v": "#c9d1d9", "d": "#484f58", "g": "#3fb950", "r": "#f85149"},
-    "light": {"bg": "#ffffff", "border": "#d0d7de", "art": "#57606a", "h": "#0969da",
+    "light": {"bg": "#ffffff", "bg2": "#f6f8fa", "s1": "#24292f", "s2": "#8c959f", "border": "#d0d7de", "h": "#0969da",
               "k": "#953800", "v": "#24292f", "d": "#afb8c1", "g": "#1a7f37", "r": "#cf222e"},
 }
 
@@ -194,18 +172,33 @@ def info_lines(s):
 
 def render(mode, stats):
     p = PALETTES[mode]
+    star = f'points="{STAR}" transform="translate(90 72) scale(5)"'
     out = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="470" viewBox="0 0 840 470" '
-        f'font-family="Consolas, Menlo, monospace" font-size="13px">',
-        f'<rect x="0.5" y="0.5" width="839" height="469" rx="10" fill="{p["bg"]}" stroke="{p["border"]}"/>',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" '
+        'font-family="Consolas, Menlo, monospace" font-size="13px">',
+        '<defs>',
+        f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{p["bg"]}"/><stop offset="1" stop-color="{p["bg2"]}"/></linearGradient>',
+        f'<linearGradient id="star" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{p["s1"]}"/><stop offset="1" stop-color="{p["s2"]}"/></linearGradient>',
+        '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.8"/></filter>',
+        '</defs>',
+        f'<rect x="0.5" y="0.5" width="839" height="479" rx="12" fill="url(#bg)" stroke="{p["border"]}"/>',
+        # terminal window chrome
+        f'<line x1="1" y1="34" x2="839" y2="34" stroke="{p["border"]}"/>',
+        '<circle cx="22" cy="17" r="6" fill="#ff5f56"/><circle cx="42" cy="17" r="6" fill="#ffbd2e"/>'
+        '<circle cx="62" cy="17" r="6" fill="#27c93f"/>',
+        f'<text x="420" y="21" text-anchor="middle" fill="{p["d"]}">{USER.lower()}@github: ~</text>',
+        # SAINTV logo: blurred accent glow under a gradient star, then wordmark
+        f'<polygon {star} fill="{p["h"]}" opacity="0.5" filter="url(#glow)"/>',
+        f'<polygon {star} fill="url(#star)"/>',
+        f'<text x="196" y="330" text-anchor="middle" font-size="28px" font-weight="bold" letter-spacing="12" fill="{p["v"]}">SAINTV</text>',
+        f'<rect x="150" y="348" width="80" height="2" rx="1" fill="{p["h"]}"/>',
+        f'<line x1="365" y1="55" x2="365" y2="455" stroke="{p["border"]}"/>',
     ]
-    for i, line in enumerate(ART.strip("\n").split("\n")):
-        out.append(f'<text x="35" y="{65 + i * 15}" fill="{p["art"]}" xml:space="preserve">{html.escape(line)}</text>')
     for i, segs in enumerate(info_lines(stats)):
         if not segs:
             continue
         spans = "".join(f'<tspan fill="{p[c]}">{html.escape(t)}</tspan>' for t, c in segs)
-        out.append(f'<text x="390" y="{45 + i * 21}" xml:space="preserve">{spans}</text>')
+        out.append(f'<text x="390" y="{68 + i * 21}" xml:space="preserve">{spans}</text>')
     out.append("</svg>")
     return "\n".join(out)
 
@@ -214,7 +207,7 @@ def selfcheck():
     assert age(date(1989, 1, 15), date(2026, 7, 10)) == (37, 5, 25)
     assert age(date(2000, 3, 31), date(2026, 4, 1)) == (26, 0, 1)
     assert age(date(2000, 1, 1), date(2026, 1, 1)) == (26, 0, 0)
-    assert all(len(line) <= 42 for line in ART.strip("\n").split("\n"))
+    assert len(STAR.split()) == 16
     sample = {"repos": 24, "contributed": 0, "stars": 6, "commits": 30,
               "followers": 1, "loc": 320526, "loc_add": 321218, "loc_del": 692}
     for segs in info_lines(sample)[:-1]:
