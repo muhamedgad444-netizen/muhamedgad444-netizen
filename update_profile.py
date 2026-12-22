@@ -190,14 +190,21 @@ def info_lines(s):
 
 def render(mode, stats):
     p = PALETTES[mode]
-    art = "".join(f'<text x="61" y="{130 + i * 10}" xml:space="preserve">{html.escape(l)}</text>' for i, l in enumerate(ART))
+    art = "".join(f'<text x="61" y="{202 + i * 10}" xml:space="preserve">{html.escape(l)}</text>' for i, l in enumerate(ART))
     out = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600" '
         'font-family="Consolas, Menlo, monospace" font-size="13px">',
         '<defs>',
         f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{p["bg"]}"/><stop offset="1" stop-color="{p["bg2"]}"/></linearGradient>',
-        f'<linearGradient id="star" gradientUnits="userSpaceOnUse" x1="0" y1="115" x2="0" y2="375"><stop offset="0" stop-color="{p["s1"]}"/><stop offset="1" stop-color="{p["s2"]}"/></linearGradient>',
+        f'<linearGradient id="star" gradientUnits="userSpaceOnUse" x1="0" y1="190" x2="0" y2="450"><stop offset="0" stop-color="{p["s1"]}"/><stop offset="1" stop-color="{p["s2"]}"/></linearGradient>',
         '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>',
+        '<style>'
+        '@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}'
+        '@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}'
+        '.logo{animation:float 4s ease-in-out infinite}'
+        '.glow{animation:pulse 3s ease-in-out infinite}'
+        '@media(prefers-reduced-motion:reduce){.logo,.glow{animation:none}}'
+        '</style>',
         '</defs>',
         f'<rect x="0.5" y="0.5" width="839" height="599" rx="12" fill="url(#bg)" stroke="{p["border"]}"/>',
         # terminal window chrome
@@ -205,11 +212,11 @@ def render(mode, stats):
         '<circle cx="22" cy="17" r="6" fill="#ff5f56"/><circle cx="42" cy="17" r="6" fill="#ffbd2e"/>'
         '<circle cx="62" cy="17" r="6" fill="#27c93f"/>',
         f'<text x="420" y="21" text-anchor="middle" fill="{p["d"]}">{USER.lower()}@github: ~</text>',
-        # SAINTV logo: blurred accent glow under a gradient star, then wordmark
-        f'<g font-size="10px" font-weight="bold" xml:space="preserve" fill="{p["h"]}" opacity="0.6" filter="url(#glow)">{art}</g>',
+        # animated ASCII star logo: blurred pulsing glow under gradient star
+        '<g class="logo">',
+        f'<g class="glow" font-size="10px" font-weight="bold" xml:space="preserve" fill="{p["h"]}" filter="url(#glow)">{art}</g>',
         f'<g font-size="10px" font-weight="bold" xml:space="preserve" fill="url(#star)">{art}</g>',
-        f'<text x="196" y="400" text-anchor="middle" font-size="28px" font-weight="bold" letter-spacing="12" fill="{p["v"]}">SAINTV</text>',
-        f'<rect x="150" y="418" width="80" height="2" rx="1" fill="{p["h"]}"/>',
+        '</g>',
         f'<line x1="365" y1="55" x2="365" y2="575" stroke="{p["border"]}"/>',
     ]
     for i, segs in enumerate(info_lines(stats)):
