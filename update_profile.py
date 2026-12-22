@@ -190,7 +190,7 @@ def info_lines(s):
 
 def render(mode, stats):
     p = PALETTES[mode]
-    art = "".join(f'<text x="61" y="{130 + i * 10}">{html.escape(l)}</text>' for i, l in enumerate(ART))
+    art = "".join(f'<text x="61" y="{130 + i * 10}" xml:space="preserve">{html.escape(l)}</text>' for i, l in enumerate(ART))
     out = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600" '
         'font-family="Consolas, Menlo, monospace" font-size="13px">',
