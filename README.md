@@ -1,10 +1,14 @@
-# Mohamed Gad
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="light_mode.svg?v=3">
+  <img alt="Mohamed Gad's GitHub profile" src="dark_mode.svg?v=3">
+</picture>
 
-**Applied AI & Full-Stack Engineer** · B.Sc. Computer Science (Big Data), Nile University *(Expected Jun 2027)* · Cairo, Egypt
+<br>
+
+**Mohamed Gad** · Applied AI & Full-Stack Engineer · B.Sc. Computer Science (Big Data), Nile University *(Expected Jun 2027)* · Cairo, Egypt
 
 [LinkedIn](https://www.linkedin.com/in/muhamed-gad-971b73394/) · [Email](mailto:muhamedgad444@gmail.com)
-
-Building applied AI systems (hybrid RAG, native tool-calling agents), full-stack web applications, and distributed data pipelines from scratch.
 
 ---
 
